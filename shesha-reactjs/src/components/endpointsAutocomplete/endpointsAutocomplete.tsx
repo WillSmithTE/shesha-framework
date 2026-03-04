@@ -45,8 +45,9 @@ export interface VerbSelectorProps {
   value?: string;
   onChange: (newValue?: string) => void;
   size?: SizeType;
+  readOnly?: boolean;
 }
-export const VerbSelector: FC<VerbSelectorProps> = ({ verbs, value, onChange, size }) => {
+export const VerbSelector: FC<VerbSelectorProps> = ({ verbs, value, onChange, size, readOnly }) => {
   const options: DefaultOptionType[] = useMemo(() => {
     return (verbs ?? []).map<DefaultOptionType>((verb) => ({
       value: verb.value,
@@ -61,6 +62,7 @@ export const VerbSelector: FC<VerbSelectorProps> = ({ verbs, value, onChange, si
       value={value}
       size={size}
       onChange={onChange}
+      disabled={readOnly}
     >
     </Select>
   );
@@ -157,7 +159,7 @@ export const EndpointsAutocomplete: FC<IEndpointsAutocompleteProps> = ({ readOnl
   return mode === 'endpoint'
     ? (
       <Space.Compact style={{ width: "100%" }}>
-        <VerbSelector verbs={props.availableHttpVerbs} onChange={onVerbChange} value={isApiEndpoint(props.value) ? props.value.httpVerb : null} size={props.size} />
+        <VerbSelector verbs={props.availableHttpVerbs} onChange={onVerbChange} value={isApiEndpoint(props.value) ? props.value.httpVerb : null} size={props.size} readOnly={readOnly} />
         {autocomplete}
       </Space.Compact>
     )
