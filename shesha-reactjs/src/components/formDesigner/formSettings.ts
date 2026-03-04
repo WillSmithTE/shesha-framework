@@ -104,7 +104,7 @@ export const getSettings: SettingsFormMarkupFactory = ({ fbf }) => {
                             {
                               id: nanoid(),
                               type: "endpointsAutocomplete",
-                              propertyName: "dataLoadersSettings.gql.staticEndpoint.url",
+                              propertyName: "dataLoadersSettings.gql.staticEndpoint",
                               label: "Endpoint",
                               labelAlign: "right",
                               parentId: dataLoaderTypeId,
@@ -114,9 +114,13 @@ export const getSettings: SettingsFormMarkupFactory = ({ fbf }) => {
                                 _value: false,
                               } as any,
                               isDynamic: false,
-                              prefix: "GET",
-                              mode: "url",
-                              httpVerb: "get",
+                              mode: "endpoint",
+                              availableHttpVerbs: [
+                                { label: 'GET', value: 'get', id: nanoid() },
+                                { label: 'POST', value: 'post', id: nanoid() },
+                                { label: 'PUT', value: 'put', id: nanoid() },
+                                { label: 'DELETE', value: 'delete', id: nanoid() },
+                              ],
                             },
                             {
                               id: nanoid(),
